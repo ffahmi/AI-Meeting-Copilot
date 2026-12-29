@@ -1,0 +1,23 @@
+{
+  "name": "ai-meeting-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome Extension and Fastify backend for real-time English-Indonesian meeting translation",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "browserslist": [
+    "last 2 Chrome versions"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@copilot/api run dev",
+    "dev:ext": "npm --workspace=@copilot/extension run dev",
+    "build": "npm --workspace=@copilot/shared run build && npm --workspace=@copilot/api run build && npm --workspace=@copilot/extension run build",
+    "typecheck": "npm --workspace=@copilot/shared run typecheck && npm --workspace=@copilot/api run typecheck && npm --workspace=@copilot/extension run typecheck",
+    "clean": "rm -rf packages/shared/dist apps/api/dist apps/extension/dist apps/extension/.output apps/extension/.wxt"
+  }
+}

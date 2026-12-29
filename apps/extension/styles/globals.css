@@ -1,0 +1,282 @@
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "tailwindcss";
+
+:root {
+  --font-ui: "Plus Jakarta Sans", "Hiragino Sans", "Apple SD Gothic Neo", "PingFang SC", "Geeza Pro", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-source: "IBM Plex Sans", "Hiragino Sans", "Apple SD Gothic Neo", "PingFang SC", "Geeza Pro", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-recessed: #efece6;
+  --text-primary: #1a1d21;
+  --text-secondary: #4f5660;
+  --text-muted: #5d6570;
+  --text-muted-on-recessed: #59616c;
+  --border-subtle: #d4cfc7;
+  --border-control: #7a7f87;
+
+  --accent: #0e6b6b;
+  --accent-hover: #0a5454;
+  --accent-ink: #ffffff;
+  --accent-soft: #e5f2f2;
+  --accent-soft-ink: #0b5757;
+
+  --status-live: #c83e2b;
+  --status-warning: #8c5a00;
+  --status-warning-bg: #fdf4e3;
+  --status-error: #a92b24;
+  --status-error-bg: #fbeceb;
+  --status-success: #1e6b45;
+  --status-success-bg: #e8f5ee;
+
+  --shadow-overlay: 0 4px 16px rgba(18, 20, 23, 0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  --transcript-en-size: 0.8125rem;
+  --transcript-id-size: 0.9375rem;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #121417;
+  --bg-surface: #1a1d22;
+  --bg-recessed: #22262c;
+  --text-primary: #f0eee9;
+  --text-secondary: #b8bdc4;
+  --text-muted: #9aa2ad;
+  --text-muted-on-recessed: #9aa2ad;
+  --border-subtle: #2d323a;
+  --border-control: #6e7782;
+
+  --accent: #45b8b4;
+  --accent-hover: #5ccac6;
+  --accent-ink: #0d1b1b;
+  --accent-soft: #163030;
+  --accent-soft-ink: #75d2ce;
+
+  --status-live: #f06a57;
+  --status-warning: #e3b34c;
+  --status-warning-bg: #2b2313;
+  --status-error: #f27b74;
+  --status-error-bg: #2e1a1a;
+  --status-success: #5cc48b;
+  --status-success-bg: #162920;
+
+  --shadow-overlay: 0 6px 20px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg-canvas: #121417;
+    --bg-surface: #1a1d22;
+    --bg-recessed: #22262c;
+    --text-primary: #f0eee9;
+    --text-secondary: #b8bdc4;
+    --text-muted: #9aa2ad;
+    --text-muted-on-recessed: #9aa2ad;
+    --border-subtle: #2d323a;
+    --border-control: #6e7782;
+
+    --accent: #45b8b4;
+    --accent-hover: #5ccac6;
+    --accent-ink: #0d1b1b;
+    --accent-soft: #163030;
+    --accent-soft-ink: #75d2ce;
+
+    --status-live: #f06a57;
+    --status-warning: #e3b34c;
+    --status-warning-bg: #2b2313;
+    --status-error: #f27b74;
+    --status-error-bg: #2e1a1a;
+    --status-success: #5cc48b;
+    --status-success-bg: #162920;
+
+    --shadow-overlay: 0 6px 20px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-font-size="small"] {
+  --transcript-en-size: 0.75rem;
+  --transcript-id-size: 0.875rem;
+}
+
+:root[data-font-size="medium"] {
+  --transcript-en-size: 0.8125rem;
+  --transcript-id-size: 0.9375rem;
+}
+
+:root[data-font-size="large"] {
+  --transcript-en-size: 0.875rem;
+  --transcript-id-size: 1.0625rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href],
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  textarea:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-source {
+  font-family: var(--font-source);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-shell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.panel-pad {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+@media (min-width: 400px) {
+  .panel-pad {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.reading-measure {
+  width: 100%;
+  max-width: 62ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.express-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .express-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.transcript-en {
+  font-family: var(--font-source);
+  font-size: var(--transcript-en-size);
+  line-height: 1.45;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.transcript-id {
+  font-family: var(--font-ui);
+  font-size: var(--transcript-id-size);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .transition-ui {
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  .segment-enter {
+    animation: segmentSettle 180ms ease-out;
+  }
+
+  .drawer-enter {
+    animation: drawerSlide 180ms ease-out;
+  }
+
+  @keyframes segmentSettle {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes drawerSlide {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-ui,
+  .segment-enter,
+  .drawer-enter {
+    transition: none;
+    animation: none;
+  }
+}
